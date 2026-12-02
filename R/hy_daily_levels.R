@@ -213,5 +213,5 @@ hy_daily_levels <- function(
     unique(dly_levels$STATION_NUMBER)
   )
 
-  as.hy(dly_levels)
+  as.hy(dly_levels, hydat_con)
 }

@@ -64,21 +64,21 @@ hy_daily <- function(
 
   ## levels
   levels <- handle_error(
-    suppressMessages(hy_daily_levels(stns, ...))
+    suppressMessages(hy_daily_levels(stns, hydat_path = hydat_con, ...))
   )
 
   if (inherits(levels, "tbl_df")) daily <- dplyr::bind_rows(daily, levels)
 
   ## loads
   loads <- handle_error(
-    suppressMessages(hy_sed_daily_loads(stns, ...))
+    suppressMessages(hy_sed_daily_loads(stns, hydat_path = hydat_con, ...))
   )
 
   if (inherits(loads, "tbl_df")) daily <- dplyr::bind_rows(daily, loads)
 
   ## suscon
   suscon <- handle_error(
-    suppressMessages(hy_sed_daily_suscon(stns, ...))
+    suppressMessages(hy_sed_daily_suscon(stns, hydat_path = hydat_con, ...))
   )
 
   if (inherits(suscon, "tbl_df")) daily <- dplyr::bind_rows(daily, suscon)
@@ -95,5 +95,5 @@ hy_daily <- function(
     unique(stns),
     unique(daily$STATION_NUMBER)
   )
-  as.hy(dplyr::arrange(daily, STATION_NUMBER, Date))
+  as.hy(dplyr::arrange(daily, STATION_NUMBER, Date), hydat_con)
 }

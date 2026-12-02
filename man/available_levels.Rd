@@ -44,8 +44,10 @@ is returned. See \code{unique(allstations$prov_terr_state_loc)}. Will also accep
 \value{
 A tibble with class \code{available} combining final and provisional data
 with an additional \code{Approval} column indicating whether each record is
-"final" or "provisional". The object includes attributes for tracking data
-sources and query metadata.
+"final" or "provisional". The object carries the attributes \code{query_time}
+(UTC time of the realtime query), \code{historical_source} ("HYDAT" or "Web
+Service"), and \code{hydat_version} (release date of the HYDAT database used,
+or \code{NA} when the final data came from the web service).
 }
 \description{
 Convenience function that combines final historical data

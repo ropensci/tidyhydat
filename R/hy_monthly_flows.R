@@ -156,5 +156,5 @@ hy_monthly_flows <- function(
     unique(stns),
     unique(monthly_flows$STATION_NUMBER)
   )
-  as.hy(monthly_flows)
+  as.hy(monthly_flows, hydat_con)
 }

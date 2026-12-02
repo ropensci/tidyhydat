@@ -110,5 +110,5 @@ hy_sed_samples_psd <- function(
     unique(stns),
     unique(sed_samples_psd$STATION_NUMBER)
   )
-  as.hy(sed_samples_psd)
+  as.hy(sed_samples_psd, hydat_con)
 }

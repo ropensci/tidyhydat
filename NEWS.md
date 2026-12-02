@@ -1,4 +1,7 @@
 # tidyhydat 1.0.1
+- `hy_*` outputs now carry a `hydat_version` attribute holding the release date of the HYDAT database that was queried, and `available_flows()` / `available_levels()` carry it alongside `query_time` (`NA` when the final data came from the web service). The print banner now reads the version from this attribute, fixing a bug where it reported the default database's version even when another database was passed via `hydat_path`
+- fixed a bug in `hy_daily()` where levels and sediment data were read from the default HYDAT rather than the database passed via `hydat_path`
+- `realtime_daily_mean()` now accepts `realtime_ws()` output, which has no `PROV_TERR_STATE_LOC` column
 - fixed a bug in `available_flows()` and `available_levels()` where a station with complete final coverage suppressed provisional data for every other station in the request; provisional coverage is now determined per station
 - wrapped literal CSV strings passed to `readr::read_csv()` in `I()` in the datamart realtime functions, silencing the readr 2.2.0 deprecation warning
 - `realtime_ws()` now accepts bare `YYYY-MM-DD` character strings for `start_date` and `end_date`, consistent with the `hy_*` functions, rather than requiring a `Date` object or a full datetime string (#242)

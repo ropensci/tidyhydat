@@ -71,5 +71,5 @@ hy_stn_regulation <- function(
     unique(stns),
     unique(stn_reg$STATION_NUMBER)
   )
-  as.hy(stn_reg)
+  as.hy(stn_reg, hydat_con)
 }

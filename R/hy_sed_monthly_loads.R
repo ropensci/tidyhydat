@@ -164,5 +164,5 @@ hy_sed_monthly_loads <- function(
     unique(stns),
     unique(sed_monthly_loads$STATION_NUMBER)
   )
-  as.hy(sed_monthly_loads)
+  as.hy(sed_monthly_loads, hydat_con)
 }

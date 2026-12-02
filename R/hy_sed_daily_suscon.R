@@ -186,5 +186,5 @@ hy_sed_daily_suscon <- function(
     unique(stns),
     unique(sed_dly_suscon$STATION_NUMBER)
   )
-  as.hy(sed_dly_suscon)
+  as.hy(sed_dly_suscon, hydat_con)
 }

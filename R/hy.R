@@ -56,7 +56,7 @@ hy_stn_remarks <- function(
     unique(stns),
     unique(stn_remarks$STATION_NUMBER)
   )
-  as.hy(stn_remarks)
+  as.hy(stn_remarks, hydat_con)
 }
 
 #' Extract station datum conversions from HYDAT database
@@ -134,7 +134,7 @@ hy_stn_datum_conv <- function(
     unique(stns),
     unique(stn_datum_conversion$STATION_NUMBER)
   )
-  as.hy(stn_datum_conversion)
+  as.hy(stn_datum_conversion, hydat_con)
 }
 
 #' Extract station datum unrelated from HYDAT database
@@ -197,7 +197,7 @@ hy_stn_datum_unrelated <- function(
     unique(stns),
     unique(stn_datum_unrelated$STATION_NUMBER)
   )
-  as.hy(stn_datum_unrelated)
+  as.hy(stn_datum_unrelated, hydat_con)
 }
 
 #' Extract station data range from HYDAT database
@@ -262,7 +262,7 @@ hy_stn_data_range <- function(
     unique(stns),
     unique(stn_data_range$STATION_NUMBER)
   )
-  as.hy(stn_data_range)
+  as.hy(stn_data_range, hydat_con)
 }
 
 #' Extract station data collection from HYDAT database
@@ -341,7 +341,7 @@ hy_stn_data_coll <- function(
     unique(stns),
     unique(stn_data_coll$STATION_NUMBER)
   )
-  as.hy(stn_data_coll)
+  as.hy(stn_data_coll, hydat_con)
 }
 
 
@@ -409,7 +409,7 @@ hy_stn_op_schedule <- function(
     unique(stns),
     unique(stn_operation_schedule$STATION_NUMBER)
   )
-  as.hy(stn_operation_schedule)
+  as.hy(stn_operation_schedule, hydat_con)
 }
 
 #' Output OS-independent path to the HYDAT sqlite database
@@ -460,7 +460,7 @@ hy_agency_list <- function(hydat_path = NULL) {
   agency_list <- dplyr::tbl(hydat_con, "AGENCY_LIST") |>
     dplyr::collect()
 
-  as.hy(agency_list)
+  as.hy(agency_list, hydat_con)
 }
 
 
@@ -488,7 +488,7 @@ hy_reg_office_list <- function(hydat_path = NULL) {
   regional_office_list <- dplyr::tbl(hydat_con, "REGIONAL_OFFICE_LIST") |>
     dplyr::collect()
 
-  as.hy(regional_office_list)
+  as.hy(regional_office_list, hydat_con)
 }
 
 #'  Extract datum list from HYDAT database
@@ -517,7 +517,7 @@ hy_datum_list <- function(hydat_path = NULL) {
   datum_list <- dplyr::tbl(hydat_con, "DATUM_LIST") |>
     dplyr::collect()
 
-  as.hy(datum_list)
+  as.hy(datum_list, hydat_con)
 }
 
 

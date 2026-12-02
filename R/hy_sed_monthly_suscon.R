@@ -166,5 +166,5 @@ hy_sed_monthly_suscon <- function(
     unique(stns),
     unique(sed_monthly_suscon$STATION_NUMBER)
   )
-  as.hy(sed_monthly_suscon)
+  as.hy(sed_monthly_suscon, hydat_con)
 }

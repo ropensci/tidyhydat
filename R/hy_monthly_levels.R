@@ -160,5 +160,5 @@ hy_monthly_levels <- function(
     unique(stns),
     unique(monthly_levels$STATION_NUMBER)
   )
-  as.hy(monthly_levels)
+  as.hy(monthly_levels, hydat_con)
 }
