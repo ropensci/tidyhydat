@@ -214,7 +214,7 @@ realtime_add_local_datetime <- function(.data, set_tz = NULL) {
 #' This function is meant to be used within a pipe as a means of easily moving from higher resolution
 #' data to daily means.
 #'
-#' @param .data A data argument that is designed to take only the output of realtime_dd
+#' @param .data The output of [realtime_dd()] or [realtime_ws()]
 #' @param na.rm a logical value indicating whether NA values should be stripped before the computation proceeds.
 #'
 #' @examples
@@ -226,13 +226,14 @@ realtime_add_local_datetime <- function(.data, set_tz = NULL) {
 realtime_daily_mean <- function(.data, na.rm = FALSE) {
   df_mean <- dplyr::mutate(.data, Date = as.Date(Date))
 
-  df_mean <- dplyr::group_by(
-    df_mean,
-    STATION_NUMBER,
-    PROV_TERR_STATE_LOC,
-    Date,
-    Parameter
+  ## realtime_ws() output has no PROV_TERR_STATE_LOC column, so it is only used
+  ## as a grouping variable when present.
+  group_cols <- intersect(
+    c("STATION_NUMBER", "PROV_TERR_STATE_LOC", "Date", "Parameter"),
+    names(df_mean)
   )
+
+  df_mean <- dplyr::group_by(df_mean, dplyr::across(dplyr::all_of(group_cols)))
 
   df_mean <- dplyr::summarise(df_mean, Value = mean(Value, na.rm = na.rm))
 

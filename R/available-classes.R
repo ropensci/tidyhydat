@@ -29,6 +29,11 @@ print.available <- function(x, ...) {
     cat(paste0("  Historical data source: ", hist_source, "\n"))
   }
 
+  hydat_version <- attr(x, "hydat_version")
+  if (!is.null(hydat_version) && !is.na(hydat_version)) {
+    cat(paste0("  HYDAT version: released on ", hydat_version, "\n"))
+  }
+
   if ("Date" %in% names(x)) {
     cat(paste0(
       "  Overall date range: ",

@@ -196,5 +196,5 @@ hy_annual_stats <- function(
     unique(stns),
     unique(annual_statistics$STATION_NUMBER)
   )
-  as.hy(annual_statistics)
+  as.hy(annual_statistics, hydat_con)
 }

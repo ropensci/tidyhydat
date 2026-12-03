@@ -10,9 +10,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and limitations under the License.
 
-## Add "hy" class
-as.hy <- function(x) {
+## Add "hy" class. The HYDAT release date is read from the connection that
+## produced the data, so the attribute identifies the database actually queried
+## rather than whichever database happens to be the default.
+as.hy <- function(x, hydat_con) {
   class(x) <- c("hy", setdiff(class(x), "hy"))
+  attr(x, "hydat_version") <- as.Date(hy_version(hydat_con)$Date)
   x
 }
 
@@ -25,11 +28,16 @@ print.hy <- function(x, ...) {
 }
 
 summary_msg <- function(x) {
-  cat(paste0(
-    "  Queried from version of HYDAT released on ",
-    as.Date(hy_version()$Date),
-    "\n"
-  ))
+  ## Objects that predate the attribute, or that passed through operations that
+  ## drop attributes, omit the version line rather than report a guess.
+  hydat_version <- attr(x, "hydat_version")
+  if (!is.null(hydat_version)) {
+    cat(paste0(
+      "  Queried from version of HYDAT released on ",
+      hydat_version,
+      "\n"
+    ))
+  }
 
   n_records <- format(nrow(x), big.mark = ",")
   cat(paste0("   Observations:                      ", n_records, "\n"))

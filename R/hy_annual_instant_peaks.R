@@ -123,5 +123,5 @@ hy_annual_instant_peaks <- function(
   )
 
   attr(aip, "missed_stns") <- setdiff(unique(stns), unique(aip$STATION_NUMBER))
-  as.hy(aip)
+  as.hy(aip, hydat_con)
 }

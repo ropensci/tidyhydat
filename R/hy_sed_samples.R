@@ -152,5 +152,5 @@ hy_sed_samples <- function(
     unique(stns),
     unique(sed_samples$STATION_NUMBER)
   )
-  as.hy(sed_samples)
+  as.hy(sed_samples, hydat_con)
 }

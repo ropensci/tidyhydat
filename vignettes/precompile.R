@@ -12,7 +12,32 @@
 
 # Precompile vignettes
 
+# Vignettes rendered against an outdated HYDAT will publish stale output, so the
+# local release is compared with the one ECCC currently serves. The check only
+# warns, because building offline or against a deliberately pinned release is
+# legitimate, and it stays silent when the remote cannot be reached.
+check_hydat_current <- function() {
+  local_version <- as.Date(tidyhydat::hy_version()$Date)
+  remote_version <- tryCatch(
+    as.Date(tidyhydat::hy_remote(), format = "%Y%m%d"),
+    error = function(e) NULL
+  )
+
+  if (!is.null(remote_version) && local_version < remote_version) {
+    warning(
+      "Local HYDAT was released on ", local_version,
+      " but ECCC now serves the release from ", remote_version,
+      ". Run download_hydat() to precompile against current data.",
+      call. = FALSE
+    )
+  }
+
+  invisible(NULL)
+}
+
 precompile <- function(vignette_to_run = NULL) {
+  check_hydat_current()
+
   orig_files <- file.path(list.files(
     path = "vignettes/",
     pattern = "*\\.Rmd\\.orig",

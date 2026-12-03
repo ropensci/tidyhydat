@@ -56,8 +56,10 @@
 #'
 #' @return A tibble with class `available` combining final and provisional data
 #'   with an additional `Approval` column indicating whether each record is
-#'   "final" or "provisional". The object includes attributes for tracking data
-#'   sources and query metadata.
+#'   "final" or "provisional". The object carries the attributes `query_time`
+#'   (UTC time of the realtime query), `historical_source` ("HYDAT" or "Web
+#'   Service"), and `hydat_version` (release date of the HYDAT database used,
+#'   or `NA` when the final data came from the web service).
 #'
 #' @format A tibble with 6 variables:
 #' - **STATION_NUMBER**: Unique 7 digit Water Survey of Canada station number
@@ -148,8 +150,10 @@ available_flows <- function(
 #'
 #' @return A tibble with class `available` combining final and provisional data
 #'   with an additional `Approval` column indicating whether each record is
-#'   "final" or "provisional". The object includes attributes for tracking data
-#'   sources and query metadata.
+#'   "final" or "provisional". The object carries the attributes `query_time`
+#'   (UTC time of the realtime query), `historical_source` ("HYDAT" or "Web
+#'   Service"), and `hydat_version` (release date of the HYDAT database used,
+#'   or `NA` when the final data came from the web service).
 #'
 #' @format A tibble with 6 variables:
 #' - **STATION_NUMBER**: Unique 7 digit Water Survey of Canada station number
@@ -251,6 +255,13 @@ get_available_data <- function(
   final_data <- final_result$data
   historical_source <- final_result$source
 
+  ## The HYDAT release is only meaningful when the final data came from HYDAT;
+  ## web service data has no release to report.
+  hydat_version <- if (identical(historical_source, "HYDAT")) {
+    attr(final_data, "hydat_version")
+  }
+  if (is.null(hydat_version)) hydat_version <- as.Date(NA)
+
   ## Add Approval column to final data
   if (!is.null(final_data) && nrow(final_data) > 0) {
     final_data$Approval <- "final"
@@ -288,6 +299,7 @@ get_available_data <- function(
 
   ## Store metadata as attributes
   attr(combined_data, "historical_source") <- historical_source
+  attr(combined_data, "hydat_version") <- hydat_version
   attr(combined_data, "missed_stns") <- if (nrow(combined_data) > 0) {
     setdiff(unique(station_number), unique(combined_data$STATION_NUMBER))
   } else {

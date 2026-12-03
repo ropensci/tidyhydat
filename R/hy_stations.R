@@ -100,5 +100,5 @@ hy_stations <- function(
     )
 
   attr(df, "missed_stns") <- setdiff(unique(stns), unique(df$STATION_NUMBER))
-  as.hy(df)
+  as.hy(df, hydat_con)
 }

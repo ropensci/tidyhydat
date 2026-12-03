@@ -144,5 +144,5 @@ hy_sed_daily_loads <- function(
     unique(stns),
     unique(sed_dly_loads$STATION_NUMBER)
   )
-  as.hy(sed_dly_loads)
+  as.hy(sed_dly_loads, hydat_con)
 }

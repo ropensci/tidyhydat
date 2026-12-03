@@ -213,5 +213,5 @@ hy_daily_flows <- function(
     unique(stns),
     unique(dly_flows$STATION_NUMBER)
   )
-  as.hy(dly_flows)
+  as.hy(dly_flows, hydat_con)
 }

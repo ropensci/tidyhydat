@@ -7,7 +7,7 @@
 realtime_daily_mean(.data, na.rm = FALSE)
 }
 \arguments{
-\item{.data}{A data argument that is designed to take only the output of realtime_dd}
+\item{.data}{The output of \code{\link[=realtime_dd]{realtime_dd()}} or \code{\link[=realtime_ws]{realtime_ws()}}}
 
 \item{na.rm}{a logical value indicating whether NA values should be stripped before the computation proceeds.}
 }
