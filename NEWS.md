@@ -1,4 +1,5 @@
 # tidyhydat 1.0.1
+- new vignette, "Reproducible and auditable analyses with tidyhydat", explaining why results change between HYDAT releases and as provisional data is revised, how to record the HYDAT release and query time behind an analysis, and how to keep the data when exact reproduction matters
 - the message printed when `available_flows()` and `available_levels()` fall back to the web service now reports why the HYDAT query failed. It previously said "HYDAT unavailable" even when HYDAT was present but held no data for the request
 - `hy_*` outputs now carry a `hydat_version` attribute holding the release date of the HYDAT database that was queried, and `available_flows()` / `available_levels()` carry it alongside `query_time` (`NA` when the final data came from the web service). The print banner now reads the version from this attribute, fixing a bug where it reported the default database's version even when another database was passed via `hydat_path`
 - fixed a bug in `hy_daily()` where levels and sediment data were read from the default HYDAT rather than the database passed via `hydat_path`
