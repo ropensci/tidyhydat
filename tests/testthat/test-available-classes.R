@@ -165,3 +165,31 @@ test_that("summary.available returns correct structure", {
     )
   })
 })
+
+test_that("the web service fallback reports why the HYDAT query failed", {
+  ws_data <- as.ws(dplyr::tibble(
+    STATION_NUMBER = "08MF005",
+    Date = as.Date("2025-06-01"),
+    Parameter = "Flow",
+    Value = 1,
+    Symbol = NA_character_
+  ))
+  hydat_fn <- function(station_number, hydat_path, prov_terr_state_loc = NULL,
+                       start_date, end_date) {
+    if (isFALSE(hydat_path)) ws_data else stop("No flow data for this station in HYDAT")
+  }
+
+  expect_message(
+    result <- get_final_data(
+      hydat_fn = hydat_fn,
+      station_number = "08MF005",
+      hydat_path = NULL,
+      prov_terr_state_loc = NULL,
+      start_date = as.Date("2025-06-01"),
+      end_date = as.Date("2025-06-01")
+    ),
+    "HYDAT query failed (No flow data for this station in HYDAT); falling back to the web service.",
+    fixed = TRUE
+  )
+  expect_equal(result$source, "Web Service")
+})
