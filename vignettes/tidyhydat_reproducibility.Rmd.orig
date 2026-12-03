@@ -37,11 +37,11 @@ hy_set_default_db(hy_test_db())
 Run a `tidyhydat` analysis today and again in six months and you may get different numbers. Nothing is broken: the data underneath has changed, and it changes in two distinct ways.
 
 - **HYDAT is released periodically.** Each release adds new records, and can revise or fill in past values. Environment and Climate Change Canada (ECCC) only hosts the current release, so once a new one is published, the previous one cannot be downloaded again.
-- **Real-time data is a moving window of provisional values.** `realtime_dd()` returns the last 30 days and `realtime_ws()` reaches back roughly 18 months. Values in that window are provisional: they are revised as hydrometric staff review them, and they eventually reappear in HYDAT as approved data, sometimes with noticeably different values. Once a value has been revised or has left the window, no `tidyhydat` call will return what you originally saw.
+- **Real-time data is a moving window of provisional values.** `realtime_dd()` returns the last 30 days and `realtime_ws()` reaches back roughly 18 months. Values in that window are provisional: they are revised as hydrometric staff review them, and they eventually reappear in HYDAT as approved data, sometimes with noticeably different values. Once a value has been revised or has left the window, no `tidyhydat` call will return exactly what you originally saw.
 
 `available_flows()` and `available_levels()` combine both sources, so the boundary between approved and provisional records also moves with every HYDAT release.
 
-This vignette makes two different promises, and it is worth being clear about which one you need:
+This vignette has two different aims:
 
 - **Auditable**: you cannot necessarily get the same numbers back, but you can explain why they differ, because you recorded which data you used. This requires no extra storage and is enough for most work.
 - **Reproducible**: you can rerun the analysis and get identical numbers. Because neither source keeps its history, this requires keeping a copy of the data you used.
@@ -128,28 +128,34 @@ The `Approval` column records which rows are provisional, so you can report them
 table(combined$Approval)
 ```
 
+## Approved data from the web service
+
+HYDAT is not the only source of approved data. `hy_daily_flows()` and `hy_daily_levels()` can query ECCC's historical web service instead, by setting `hydat_path = FALSE`, and `available_flows()` and `available_levels()` fall back to the same service when a HYDAT query fails and no `hydat_path` was given. Where the two sources cover the same days they agree, but they do not necessarily cover the same days. Here is one station queried from both:
+
+```{r ws-vs-hydat}
+from_hydat <- hy_daily_flows(
+  station_number = "08MF005",
+  start_date = "2024-01-01"
+)
+from_ws <- hy_daily_flows(
+  station_number = "08MF005",
+  hydat_path = FALSE,
+  start_date = "2024-01-01",
+  end_date = "2026-11-30"
+)
+
+range(from_hydat$Date)
+range(from_ws$Date)
+```
+
+The web service is updated independently of HYDAT releases, so it can run well ahead of the current release, as it does here, and at other stations it trails it by a few weeks. It also has no release identifier: the only record of what it returned is the `query_time` attribute. Two consequences follow:
+
+- The same `available_flows()` call can return a different split between approved and provisional records depending on which source supplied the approved data. Check `attr(x, "historical_source")` when the distinction matters.
+- If you need to know exactly which approved data an analysis used, pass `hydat_path` explicitly. A query against a named HYDAT file fails rather than switching sources.
+
 ```{r full-db-off, include=FALSE}
 hy_set_default_db(hy_test_db())
 ```
-
-## Keep provenance where it will not get lost
-
-Attributes are convenient, but they are fragile. Some data manipulation steps preserve them and others silently drop them; for example, at the time of writing, grouped operations and `summarise()` in dplyr discard them, and writing to CSV always does. Rather than relying on attributes surviving a long pipeline, copy the provenance into columns immediately after querying:
-
-```{r provenance-cols}
-flows_tracked <- flows |>
-  mutate(hydat_version = attr(flows, "hydat_version"))
-
-flows_tracked |>
-  group_by(STATION_NUMBER, Year = lubridate::year(Date)) |>
-  summarise(
-    mean_flow = mean(Value, na.rm = TRUE),
-    hydat_version = first(hydat_version),
-    .groups = "drop"
-  )
-```
-
-The release date now travels with every row and survives grouping, summarising, and export.
 
 # How much does provisional data change?
 
@@ -157,8 +163,10 @@ The distinction between provisional and approved data is easy to dismiss in the 
 
 ```{r find-station, include=FALSE}
 # This chunk selects the comparison station when the vignette is precompiled.
-# It needs the full HYDAT database, and it chooses the real-time station whose
-# approved record overlaps the realtime_ws() window by the most days. If no
+# It needs the full HYDAT database, and it chooses the unregulated real-time
+# station whose approved record overlaps the realtime_ws() window by the most
+# days. Regulated stations are excluded because flow controlled by a dam or
+# diversion is a poor illustration of how provisional values are revised. If no
 # station overlaps, for example because HYDAT has gone a long time without a
 # release, precompiling stops rather than publishing an empty section.
 full_db <- hy_downloaded_db()
@@ -171,11 +179,16 @@ latest_month <- tbl(src, "DLY_FLOWS") |>
   collect()
 hy_src_disconnect(src)
 
+unregulated <- hy_stn_regulation(hydat_path = full_db) |>
+  filter(!REGULATED) |>
+  pull(STATION_NUMBER)
+
 window_month <- as.integer(format(window_start, "%Y%m"))
 candidates <- latest_month |>
   filter(
     latest >= window_month,
-    STATION_NUMBER %in% realtime_stations()$STATION_NUMBER
+    STATION_NUMBER %in% realtime_stations()$STATION_NUMBER,
+    STATION_NUMBER %in% unregulated
   ) |>
   arrange(desc(latest), STATION_NUMBER) |>
   slice_head(n = 10) |>
@@ -209,7 +222,7 @@ comparison_stn <- final_overlap |>
 comparison_name <- hy_stations(comparison_stn, hydat_path = full_db)$STATION_NAME
 ```
 
-The station was selected automatically when this vignette was built, as the real-time station with the most days of overlap. This time it is **`r comparison_stn`** (`r comparison_name`).
+The station was selected automatically when this vignette was built, as the unregulated real-time station with the most days of overlap. This time it is **`r comparison_stn`** (`r comparison_name`).
 
 ```{r compare}
 final <- hy_daily_flows(
@@ -284,7 +297,7 @@ attr(restored, "hydat_version")
 attr(restored, "query_time")
 ```
 
-Downstream code then reads the saved file instead of querying again. If you need a flat file such as a CSV, copy the provenance into columns first, as shown earlier, because CSV cannot store attributes.
+Downstream code then reads the saved file instead of querying again.
 
 ## Keeping a copy of HYDAT
 
@@ -313,7 +326,7 @@ HYDAT is large, roughly 1 GB uncompressed, so you will probably want to archive 
 
 # Scheduled jobs
 
-Scripts that run on a schedule, such as dashboards or alerting, are almost always working with provisional data. A few habits make their output easier to interpret later:
+Scripts that run on a schedule, such as dashboards or alerting, are often working with provisional data. A few habits make their output easier to interpret later:
 
 - Log `query_time` and `hydat_version` with every run, so a surprising value can be traced back to the data that produced it.
 - Request a fixed window relative to the run time, and record it, rather than relying on function defaults that may change.
