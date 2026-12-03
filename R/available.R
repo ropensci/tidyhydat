@@ -349,7 +349,8 @@ get_final_data <- function(
           hydat_fn = hydat_fn,
           station_number = station_number,
           start_date = start_date,
-          end_date = end_date
+          end_date = end_date,
+          reason = conditionMessage(e)
         )
       } else {
         warning("Failed to retrieve validated data: ", e$message, call. = FALSE)
@@ -362,7 +363,11 @@ get_final_data <- function(
 }
 
 
-#' Fallback to web service when HYDAT is unavailable
+#' Fallback to web service when a HYDAT query fails
+#'
+#' The HYDAT query can fail because the database is missing or because it holds
+#' no data for the request, so the message reports the underlying reason rather
+#' than assuming HYDAT is unavailable.
 #'
 #' @noRd
 #' @keywords internal
@@ -370,9 +375,13 @@ fallback_to_web_service <- function(
   hydat_fn,
   station_number,
   start_date,
-  end_date
+  end_date,
+  reason
 ) {
-  message("HYDAT unavailable, falling back to web service...")
+  message(
+    "HYDAT query failed (", reason, "); ",
+    "falling back to the web service."
+  )
 
   ws_start <- if (is.null(start_date)) as.Date("1850-01-01") else start_date
   ws_end <- if (is.null(end_date)) Sys.Date() else end_date
