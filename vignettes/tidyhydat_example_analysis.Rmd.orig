@@ -139,7 +139,7 @@ library(ggplot2)
 library(lubridate)
 ```
 
-The pipe below finds the active station that has realtime data in the [Reference Hydrometric Basin Network](https://www.canada.ca/en/environment-climate-change/services/water-overview/quantity/monitoring/survey/data-products-services/reference-hydrometric-basin-network.html) (RHBN) in the territory of Nunavut that has the longest record then grabs all the daily flow information:
+The pipe below finds the active station that has realtime data in the [Reference Hydrometric Basin Network](https://wateroffice.ec.gc.ca/mainmenu/station_and_network_data_index_e.html) (RHBN) in the territory of Nunavut that has the longest record then grabs all the daily flow information:
   
 ```{r}
 nunavut_stn_flows <- hy_stations() |>

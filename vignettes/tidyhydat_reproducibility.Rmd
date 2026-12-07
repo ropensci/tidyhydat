@@ -123,7 +123,7 @@ attr(rt, "query_time")
 ```
 
 ```
-## [1] "2026-12-07 16:17:29 UTC"
+## [1] "2026-12-07 19:22:30 UTC"
 ```
 
 For provisional data this timestamp is the only meaningful identifier: the same request made a week later may return revised values.
@@ -162,7 +162,7 @@ attr(combined, "query_time")
 ```
 
 ```
-## [1] "2026-12-07 16:17:32 UTC"
+## [1] "2026-12-07 19:22:32 UTC"
 ```
 
 When the approved records come from the web service rather than HYDAT, `hydat_version` is `NA`, because there is no release to report.
@@ -179,7 +179,7 @@ table(combined$Approval)
 ```
 ## 
 ##       final provisional 
-##         181         139
+##         181         143
 ```
 
 ## Approved data from the web service
@@ -322,7 +322,7 @@ attr(restored, "query_time")
 ```
 
 ```
-## [1] "2026-12-07 16:17:32 UTC"
+## [1] "2026-12-07 19:22:32 UTC"
 ```
 
 Downstream code then reads the saved file instead of querying again.

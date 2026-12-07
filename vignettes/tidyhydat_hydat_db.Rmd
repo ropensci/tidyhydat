@@ -38,9 +38,6 @@ To list the tables, use `src_tbls()` from the **dplyr** package.
 
 ``` r
 src_tbls(src)
-#> Warning: `src_tbls()` was deprecated in dbplyr 2.6.0.
-#> This warning is displayed once per session.
-#> Call ]8;;x-r-run:lifecycle::last_lifecycle_warnings()lifecycle::last_lifecycle_warnings()]8;; to see where this warning was generated.
 #>  [1] "AGENCY_LIST"            "ANNUAL_INSTANT_PEAKS"   "ANNUAL_STATISTICS"      "CONCENTRATION_SYMBOLS" 
 #>  [5] "DATA_SYMBOLS"           "DATA_TYPES"             "DATUM_LIST"             "DLY_FLOWS"             
 #>  [9] "DLY_LEVELS"             "MEASUREMENT_CODES"      "OPERATION_CODES"        "PEAK_CODES"            

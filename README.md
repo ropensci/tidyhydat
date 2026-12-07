@@ -16,7 +16,7 @@ checks](https://badges.cranchecks.info/worst/tidyhydat.svg)](https://cran.r-proj
 [![r-universe](https://ropensci.r-universe.dev/badges/tidyhydat)](https://ropensci.r-universe.dev/builds)
 [![](http://badges.ropensci.org/152_status.svg)](https://github.com/ropensci/software-review/issues/152)
 [![DOI](http://joss.theoj.org/papers/10.21105/joss.00511/status.svg)](https://doi.org/10.21105/joss.00511)
-[![DOI](https://zenodo.org/badge/100978874.svg)](https://zenodo.org/badge/latestdoi/100978874)
+[![DOI](https://zenodo.org/badge/7219018.svg)](https://zenodo.org/records/7219018)
 <!-- badges: end -->
 
 ## What does `tidyhydat` do?
@@ -89,7 +89,7 @@ functions.
       start_date = "2020-01-01",
       end_date = Sys.Date()
     )
-    #>   Queried on: 2026-12-07 17:15:04.584529 (UTC)
+    #>   Queried on: 2026-12-07 19:17:02.432619 (UTC)
     #>   Historical data source: HYDAT
     #>   HYDAT version: released on 2026-10-19
     #>   Overall date range: 2020-01-01 to 2026-12-07
@@ -139,9 +139,9 @@ the same conventions discussed above. Using `realtime_dd()` we can
 easily select specific stations by supplying a station of interest:
 
     realtime_dd(station_number = "08MF005")
-    #>   Queried on: 2026-12-07 17:15:11.689003 (UTC)
+    #>   Queried on: 2026-12-07 19:17:09.7926 (UTC)
     #>   Date range: 2026-11-07 to 2026-12-07 
-    #> # A tibble: 17,478 × 8
+    #> # A tibble: 17,526 × 8
     #>    STATION_NUMBER PROV_TERR_STATE_LOC Date                Parameter Value Grade
     #>    <chr>          <chr>               <dttm>              <chr>     <dbl> <chr>
     #>  1 08MF005        BC                  2026-11-07 08:00:00 Flow       1040 <NA> 
@@ -154,7 +154,7 @@ easily select specific stations by supplying a station of interest:
     #>  8 08MF005        BC                  2026-11-07 08:35:00 Flow       1050 <NA> 
     #>  9 08MF005        BC                  2026-11-07 08:40:00 Flow       1050 <NA> 
     #> 10 08MF005        BC                  2026-11-07 08:45:00 Flow       1050 <NA> 
-    #> # ℹ 17,468 more rows
+    #> # ℹ 17,516 more rows
     #> # ℹ 2 more variables: Symbol <chr>, Code <chr>
 
 Or we can use `realtime_ws`:
@@ -165,12 +165,12 @@ Or we can use `realtime_ws`:
       start_date = Sys.Date() - 14,
       end_date = Sys.Date()
     )
-    #>   Queried on: 2026-12-07 17:15:12.970732 (UTC)
+    #>   Queried on: 2026-12-07 19:17:11.075405 (UTC)
     #>   Date range: 2026-11-23 to 2026-12-07 
     #>   Station(s) returned: 1
     #>   All stations successfully retrieved.
     #>   All parameters successfully retrieved.
-    #> # A tibble: 4,580 × 12
+    #> # A tibble: 4,606 × 12
     #>    STATION_NUMBER Date                Name_En  Value Unit  Grade Symbol Approval
     #>    <chr>          <dttm>              <chr>    <dbl> <chr> <lgl> <chr>  <chr>   
     #>  1 08MF005        2026-11-23 00:00:00 Water t…  6.43 °C    NA    <NA>   Provisi…
@@ -183,7 +183,7 @@ Or we can use `realtime_ws`:
     #>  8 08MF005        2026-11-23 07:00:00 Water t…  6.36 °C    NA    <NA>   Provisi…
     #>  9 08MF005        2026-11-23 08:00:00 Water t…  6.33 °C    NA    <NA>   Provisi…
     #> 10 08MF005        2026-11-23 09:00:00 Water t…  6.32 °C    NA    <NA>   Provisi…
-    #> # ℹ 4,570 more rows
+    #> # ℹ 4,596 more rows
     #> # ℹ 4 more variables: Parameter <dbl>, Code <chr>, Qualifier <chr>,
     #> #   Qualifiers <lgl>
 
@@ -233,7 +233,7 @@ web service:
       start_date = "2020-01-01",
       end_date = "2020-12-31"
     )
-    #>   Queried on: 2026-12-07 17:15:14.165253 (UTC)
+    #>   Queried on: 2026-12-07 19:17:12.255053 (UTC)
     #>   Date range: 2020-01-01 to 2020-12-31 
     #>   Station(s) returned: 1
     #>   All stations successfully retrieved.
