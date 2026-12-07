@@ -1,7 +1,7 @@
 ---
 title: "Two examples of using tidyhydat"
 author: "Sam Albers"
-date: "2026-06-11"
+date: "2026-12-07"
 output:
   html_vignette:
      keep_md: true
@@ -60,25 +60,25 @@ hy_stn_data_range()
 ```
 
 ```
-##   Queried from version of HYDAT released on 2026-04-17
-##    Observations:                      12,253
-##    Station(s) returned:               8,055
+##   Queried from version of HYDAT released on 2026-10-19
+##    Observations:                      12,260
+##    Station(s) returned:               8,057
 ##    Stations requested but not returned: 
 ##     All stations returned.
-## # A tibble: 12,253 × 6
+## # A tibble: 12,260 × 6
 ##    STATION_NUMBER DATA_TYPE SED_DATA_TYPE Year_from Year_to RECORD_LENGTH
 ##    <chr>          <chr>     <chr>             <int>   <int>         <int>
 ##  1 01AA002        Q         <NA>               1967    1977            11
 ##  2 01AD001        Q         <NA>               1918    1997            80
-##  3 01AD002        Q         <NA>               1926    2023            98
+##  3 01AD002        Q         <NA>               1926    2024            99
 ##  4 01AD003        H         <NA>               2011    2025            15
 ##  5 01AD003        Q         <NA>               1951    2025            75
-##  6 01AD004        H         <NA>               1980    2024            40
+##  6 01AD004        H         <NA>               1980    2026            42
 ##  7 01AD004        Q         <NA>               1968    1979            12
 ##  8 01AD005        H         <NA>               1966    1974             9
 ##  9 01AD008        H         <NA>               1972    1974             3
 ## 10 01AD009        H         <NA>               1973    1982            10
-## # ℹ 12,243 more rows
+## # ℹ 12,250 more rows
 ```
 Our objective here is to filter from this data for the station that has the longest record of flow (`DATA_TYPE == "Q"`). You'll also notice this symbol `|>` which in R is called a [pipe](https://magrittr.tidyverse.org/reference/pipe.html). In code, read it as the word *then*. So for the data_range data we want to grab the data *then* filter it by flow ("Q") in `DATA_TYPE` and then by the maximum value of `RECORD_LENGTH`:
 
@@ -88,7 +88,7 @@ hy_stn_data_range() |>
 ```
 
 ```
-##   Queried from version of HYDAT released on 2026-04-17
+##   Queried from version of HYDAT released on 2026-10-19
 ##    Observations:                      1
 ##    Station(s) returned:               1
 ##    Stations requested but not returned: 
@@ -173,6 +173,8 @@ hy_stations(station_number = unique(longest_record_data$STATION_NUMBER)) |>
 ## 
 ## attr(,"missed_stns")
 ## character(0)
+## attr(,"hydat_version")
+## [1] "2026-10-19"
 ```
 
 
@@ -239,7 +241,7 @@ library(ggplot2)
 library(lubridate)
 ```
 
-The pipe below finds the active station that has realtime data in the [Reference Hydrometric Basin Network](https://www.canada.ca/en/environment-climate-change/services/water-overview/quantity/monitoring/survey/data-products-services/reference-hydrometric-basin-network.html) (RHBN) in the territory of Nunavut that has the longest record then grabs all the daily flow information:
+The pipe below finds the active station that has realtime data in the [Reference Hydrometric Basin Network](https://wateroffice.ec.gc.ca/mainmenu/station_and_network_data_index_e.html) (RHBN) in the territory of Nunavut that has the longest record then grabs all the daily flow information:
   
 
 ``` r

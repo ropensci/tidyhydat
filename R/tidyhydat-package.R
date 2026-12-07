@@ -23,7 +23,6 @@
 #'
 #'  For more information on HYDAT and ECCC data sources
 #'
-#'    - Please see this description of the [database](https://www.canada.ca/en/environment-climate-change/services/water-overview/quantity/monitoring/survey/data-products-services/national-archive-hydat.html)
 #'    - This page is landing page for technical description of [HYDAT](https://collaboration.cmc.ec.gc.ca/cmc/hydrometrics/www/)
 #'    - This pdf links to a document that outlines database table [definitions](https://collaboration.cmc.ec.gc.ca/cmc/hydrometrics/www/HYDAT_Definition_EN.pdf)
 #'    - This FAQ provides a helpful list of ECCC data source [questions](https://wateroffice.ec.gc.ca/contactus/faq_e.html)
