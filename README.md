@@ -89,16 +89,17 @@ functions.
       start_date = "2020-01-01",
       end_date = Sys.Date()
     )
-    #>   Queried on: 2026-01-26 23:00:31.03418 (UTC)
+    #>   Queried on: 2026-12-07 17:15:04.584529 (UTC)
     #>   Historical data source: HYDAT
-    #>   Overall date range: 2020-01-01 to 2026-01-26
+    #>   HYDAT version: released on 2026-10-19
+    #>   Overall date range: 2020-01-01 to 2026-12-07
     #>   Flow records by approval status:
-    #>     final: 1,827
-    #>     provisional: 391
+    #>     final: 1,886
+    #>     provisional: 580
     #>   Station(s) returned: 1
     #>   All stations successfully retrieved.
     #>   Use summary() for per-station date ranges.
-    #> # A tibble: 2,218 × 6
+    #> # A tibble: 2,466 × 6
     #>    STATION_NUMBER Date       Parameter Value Symbol Approval
     #>    <chr>          <date>     <chr>     <dbl> <chr>  <chr>   
     #>  1 08MF005        2020-01-01 Flow       1340 <NA>   final   
@@ -111,7 +112,7 @@ functions.
     #>  8 08MF005        2020-01-08 Flow       1320 <NA>   final   
     #>  9 08MF005        2020-01-09 Flow       1230 <NA>   final   
     #> 10 08MF005        2020-01-10 Flow       1210 <NA>   final   
-    #> # ℹ 2,208 more rows
+    #> # ℹ 2,456 more rows
 
 Use `summary()` to see date ranges and record counts by station:
 
@@ -123,8 +124,8 @@ Use `summary()` to see date ranges and record counts by station:
     #> # A tibble: 2 × 7
     #>   STATION_NUMBER final_start final_end  final_n provisional_start
     #>   <chr>          <date>      <date>       <int> <date>           
-    #> 1 08MF005        2020-01-01  2024-12-31    1827 2025-01-01       
-    #> 2 08NM116        2020-01-01  2023-12-31    1461 2025-01-01       
+    #> 1 08MF005        2020-01-01  2025-02-28    1886 2025-05-07       
+    #> 2 08NM116        2020-01-01  2026-01-31    2223 2026-02-01       
     #> # ℹ 2 more variables: provisional_end <date>, provisional_n <int>
 
 Note that provisional data is aggregated to daily means to match the
@@ -138,22 +139,22 @@ the same conventions discussed above. Using `realtime_dd()` we can
 easily select specific stations by supplying a station of interest:
 
     realtime_dd(station_number = "08MF005")
-    #>   Queried on: 2026-01-26 23:00:37.058285 (UTC)
-    #>   Date range: 2025-12-27 to 2026-01-26 
-    #> # A tibble: 17,622 × 8
+    #>   Queried on: 2026-12-07 17:15:11.689003 (UTC)
+    #>   Date range: 2026-11-07 to 2026-12-07 
+    #> # A tibble: 17,478 × 8
     #>    STATION_NUMBER PROV_TERR_STATE_LOC Date                Parameter Value Grade
     #>    <chr>          <chr>               <dttm>              <chr>     <dbl> <chr>
-    #>  1 08MF005        BC                  2025-12-27 08:00:00 Flow       1030 <NA> 
-    #>  2 08MF005        BC                  2025-12-27 08:05:00 Flow       1030 <NA> 
-    #>  3 08MF005        BC                  2025-12-27 08:10:00 Flow       1030 <NA> 
-    #>  4 08MF005        BC                  2025-12-27 08:15:00 Flow       1030 <NA> 
-    #>  5 08MF005        BC                  2025-12-27 08:20:00 Flow       1030 <NA> 
-    #>  6 08MF005        BC                  2025-12-27 08:25:00 Flow       1030 <NA> 
-    #>  7 08MF005        BC                  2025-12-27 08:30:00 Flow       1030 <NA> 
-    #>  8 08MF005        BC                  2025-12-27 08:35:00 Flow       1030 <NA> 
-    #>  9 08MF005        BC                  2025-12-27 08:40:00 Flow       1030 <NA> 
-    #> 10 08MF005        BC                  2025-12-27 08:45:00 Flow       1030 <NA> 
-    #> # ℹ 17,612 more rows
+    #>  1 08MF005        BC                  2026-11-07 08:00:00 Flow       1040 <NA> 
+    #>  2 08MF005        BC                  2026-11-07 08:05:00 Flow       1050 <NA> 
+    #>  3 08MF005        BC                  2026-11-07 08:10:00 Flow       1050 <NA> 
+    #>  4 08MF005        BC                  2026-11-07 08:15:00 Flow       1050 <NA> 
+    #>  5 08MF005        BC                  2026-11-07 08:20:00 Flow       1050 <NA> 
+    #>  6 08MF005        BC                  2026-11-07 08:25:00 Flow       1050 <NA> 
+    #>  7 08MF005        BC                  2026-11-07 08:30:00 Flow       1050 <NA> 
+    #>  8 08MF005        BC                  2026-11-07 08:35:00 Flow       1050 <NA> 
+    #>  9 08MF005        BC                  2026-11-07 08:40:00 Flow       1050 <NA> 
+    #> 10 08MF005        BC                  2026-11-07 08:45:00 Flow       1050 <NA> 
+    #> # ℹ 17,468 more rows
     #> # ℹ 2 more variables: Symbol <chr>, Code <chr>
 
 Or we can use `realtime_ws`:
@@ -164,25 +165,25 @@ Or we can use `realtime_ws`:
       start_date = Sys.Date() - 14,
       end_date = Sys.Date()
     )
-    #>   Queried on: 2026-01-26 23:00:38.302716 (UTC)
-    #>   Date range: 2026-01-12 to 2026-01-26 
+    #>   Queried on: 2026-12-07 17:15:12.970732 (UTC)
+    #>   Date range: 2026-11-23 to 2026-12-07 
     #>   Station(s) returned: 1
     #>   All stations successfully retrieved.
     #>   All parameters successfully retrieved.
-    #> # A tibble: 4,658 × 12
+    #> # A tibble: 4,580 × 12
     #>    STATION_NUMBER Date                Name_En  Value Unit  Grade Symbol Approval
     #>    <chr>          <dttm>              <chr>    <dbl> <chr> <lgl> <chr>  <chr>   
-    #>  1 08MF005        2026-01-12 00:00:00 Water t…  5.1  °C    NA    <NA>   Provisi…
-    #>  2 08MF005        2026-01-12 01:00:00 Water t…  5.11 °C    NA    <NA>   Provisi…
-    #>  3 08MF005        2026-01-12 02:00:00 Water t…  5.09 °C    NA    <NA>   Provisi…
-    #>  4 08MF005        2026-01-12 03:00:00 Water t…  5.09 °C    NA    <NA>   Provisi…
-    #>  5 08MF005        2026-01-12 04:00:00 Water t…  5.1  °C    NA    <NA>   Provisi…
-    #>  6 08MF005        2026-01-12 05:00:00 Water t…  5.1  °C    NA    <NA>   Provisi…
-    #>  7 08MF005        2026-01-12 06:00:00 Water t…  5.1  °C    NA    <NA>   Provisi…
-    #>  8 08MF005        2026-01-12 07:00:00 Water t…  5.1  °C    NA    <NA>   Provisi…
-    #>  9 08MF005        2026-01-12 08:00:00 Water t…  5.1  °C    NA    <NA>   Provisi…
-    #> 10 08MF005        2026-01-12 09:00:00 Water t…  5.11 °C    NA    <NA>   Provisi…
-    #> # ℹ 4,648 more rows
+    #>  1 08MF005        2026-11-23 00:00:00 Water t…  6.43 °C    NA    <NA>   Provisi…
+    #>  2 08MF005        2026-11-23 01:00:00 Water t…  6.45 °C    NA    <NA>   Provisi…
+    #>  3 08MF005        2026-11-23 02:00:00 Water t…  6.42 °C    NA    <NA>   Provisi…
+    #>  4 08MF005        2026-11-23 03:00:00 Water t…  6.4  °C    NA    <NA>   Provisi…
+    #>  5 08MF005        2026-11-23 04:00:00 Water t…  6.39 °C    NA    <NA>   Provisi…
+    #>  6 08MF005        2026-11-23 05:00:00 Water t…  6.37 °C    NA    <NA>   Provisi…
+    #>  7 08MF005        2026-11-23 06:00:00 Water t…  6.36 °C    NA    <NA>   Provisi…
+    #>  8 08MF005        2026-11-23 07:00:00 Water t…  6.36 °C    NA    <NA>   Provisi…
+    #>  9 08MF005        2026-11-23 08:00:00 Water t…  6.33 °C    NA    <NA>   Provisi…
+    #> 10 08MF005        2026-11-23 09:00:00 Water t…  6.32 °C    NA    <NA>   Provisi…
+    #> # ℹ 4,570 more rows
     #> # ℹ 4 more variables: Parameter <dbl>, Code <chr>, Qualifier <chr>,
     #> #   Qualifiers <lgl>
 
@@ -196,7 +197,7 @@ can use:
       start_date = "2020-01-01",
       end_date = "2020-12-31"
     )
-    #>   Queried from version of HYDAT released on 2025-10-14
+    #>   Queried from version of HYDAT released on 2026-10-19
     #>    Observations:                      366
     #>    Measurement flags:                 0
     #>    Parameter(s):                      Flow
@@ -232,7 +233,7 @@ web service:
       start_date = "2020-01-01",
       end_date = "2020-12-31"
     )
-    #>   Queried on: 2026-01-26 23:00:39.500049 (UTC)
+    #>   Queried on: 2026-12-07 17:15:14.165253 (UTC)
     #>   Date range: 2020-01-01 to 2020-12-31 
     #>   Station(s) returned: 1
     #>   All stations successfully retrieved.
@@ -307,7 +308,7 @@ Get citation information for `tidyhydat` in R by running:
 
       Albers S (2017). "tidyhydat: Extract and Tidy Canadian Hydrometric
       Data." _The Journal of Open Source Software_, *2*(20).
-      doi:10.21105/joss.00511 <https://doi.org/10.21105/joss.00511>,
+      doi:10.21105/joss.00511 <https://doi.org/10.21105/joss.00511>.
       <http://dx.doi.org/10.21105/joss.00511>.
 
     A BibTeX entry for LaTeX users is
