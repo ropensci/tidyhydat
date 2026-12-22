@@ -143,11 +143,23 @@ hy_monthly_flows <- function(
     Date_occurred = lubridate::ymd(Date_occurred, quiet = TRUE)
   )
 
-  ## Then when a date column exist fine tune the subset
-  if (!dates_null[["start_is_null"]])
-    monthly_flows <- dplyr::filter(monthly_flows, Date_occurred >= start_date)
-  if (!dates_null[["end_is_null"]])
-    monthly_flows <- dplyr::filter(monthly_flows, Date_occurred <= end_date)
+  ## Fine-tune by Year and Month so summary stats without Date_occurred (MEAN, TOTAL) are retained
+  if (!dates_null[["start_is_null"]]) {
+    start_year <- lubridate::year(start_date)
+    start_month <- lubridate::month(start_date)
+    monthly_flows <- dplyr::filter(
+      monthly_flows,
+      Year > start_year | (Year == start_year & Month >= start_month)
+    )
+  }
+  if (!dates_null[["end_is_null"]]) {
+    end_year <- lubridate::year(end_date)
+    end_month <- lubridate::month(end_date)
+    monthly_flows <- dplyr::filter(
+      monthly_flows,
+      Year < end_year | (Year == end_year & Month <= end_month)
+    )
+  }
 
   monthly_flows <- dplyr::select(monthly_flows, -DAY)
   monthly_flows <- dplyr::mutate(monthly_flows, Full_Month = Full_Month == 1)
